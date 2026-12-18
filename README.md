@@ -1,42 +1,46 @@
-# dcd887
+# 黄谦（dcd887）
 
-把「能跑」变成「跑得对不对」——做 Agent 工具链与可测试性基础设施。
+**上海海关学院 · 海关稽查专业 · 本科 2024.09–2028.06（2028 届）**
 
-*Making "does it work?" a measurable question.*
+海关业务 × AI 工程 · 把业务判断做成能跑、能测、能审计的系统
 
-上海海关学院 · 海关稽查 · 2028 届在读 ｜ hq15012670635@163.com
+> 把「能跑」变成「跑得对不对」——做 Agent 工具链与可复现评测。
 
-## DSH 生态
+**当前关注**：Agent 长程任务的数据与评测——把真实工作空间转成可重置任务、记录执行轨迹、用自动断言验收。领域优先海关归类与合规审查。
 
-5 个插件已收录进 [awesome-dsh-plugin](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin)：
-
-| 项目 | 是什么 | 栈 |
-|---|---|---|
-| [dsh-runtime-eval](https://github.com/dcd887/dsh-runtime-eval) | 插件装上不等于用对——兼容性检查停在「能启动」，答不了「行为对不对」。所以给行为写断言：13 套断言集 / 96 条，每套强制含一条必败断言，判据若恒返 true 会立刻暴露 | JS |
-| [dsh-browser-ops](https://github.com/dcd887/dsh-browser-ops) | 14 个浏览器操作工具（开页 / 快照 / 点击 / 截图） | JS |
-| [dsh-doc-read](https://github.com/dcd887/dsh-doc-read) | 50 MB / 1,442 页 PDF 可读可查（outline / read / grep） | JS |
-| [dsh-brief-pack](https://github.com/dcd887/dsh-brief-pack) | 零依赖的上下文压缩，把大文件压成任务包 | Node |
-| [dsh-record-search](https://github.com/dcd887/dsh-record-search) | 历史会话全文检索 | JS |
-
-另有 1 个自维护分支（未被索引收录——上游不接受 PR，只能以 fork 形式维护）：
+## 代表项目
 
 | 项目 | 是什么 | 栈 |
 |---|---|---|
-| [dsh-superagent-prototype](https://github.com/dcd887/dsh-superagent-prototype) | superagent 的 Windows 兼容层：修 8 个平台 bug（`fcntl` / `ps` / `tmux` / 信号 / 编码 / 盘符路径 / 原生模块），附 331 KB 预构建包；已知 GitHub Source 插件不激活 | TS |
+| [关盾 Agent](https://github.com/dcd887/guandun-agent) · [ModelScope 在线 Demo](https://www.modelscope.cn/studios/dcd887/guandun-agent) | 海关商品归类智能辅助：商品描述 → HS 编码 + 法律依据 + 置信度；证据链硬约束（无依据不出结论）+ 多模型降级；1,956 条归类决定/预裁定 | Python |
+| [税则通](https://github.com/dcd887/hs-code-assistant) · [产品页](https://dcd887.github.io/hs-code-api-website/) | 商品编码与税率查询（2026 版税则）：微信小程序 + FastAPI + 本地税则库；8,972 条税则号列、1,228 个品目描述；已备案上线 | Python / FastAPI / 小程序 |
+| [mcqa](https://github.com/dcd887/mcqa) | Minecraft 整合包自动化 QA：采集游戏内状态 → 纯函数 oracle 判定；模型不参与判分 | Python |
+| [风险小帮手](https://github.com/dcd887/risk-helper) | 报关合规自查，纯前端离线版；零后端、零 Key、数据不出本机 | HTML / JS |
 
-## 主要项目
+## 验证口径（可复现）
 
-| 项目 | 是什么 | 栈 |
+- **关盾**：146 项离线回归检查（桩替换模型，无需 API Key）全过；真实模型实测 **110 条真断言 86 通过**（2026-12-12，78.2%，24 条失败已定位）。110 = 146 条中剔除 36 条无断言字段（恒过）用例。
+- **mcqa**：18 个用例 —— 17 通过 / 0 失败 / 1 待定。
+- **dsh-runtime-eval**：13 套断言集 / 96 条有效断言（另有 13 条必败自检，原始 96/109）。
+
+## 开源工具链（DSH 生态）
+
+5 个插件收录于 [awesome-dsh-plugin](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin)：
+
+| 项目 | 是什么 | 关键点 |
 |---|---|---|
-| [关盾 Agent](https://github.com/dcd887/guandun-agent) | 报关归类助手：证据链硬约束 + 五级模型降级 + 146 项可复现测试 | Python |
-| [税则通](https://github.com/dcd887/hs-code-assistant) | 8,972 条税则编码与税率查询，已备案上线 | Python / FastAPI / 小程序 |
-| [舰队协议](https://taptap.cn/app/965140) | Godot 4 太空 RTS，已上架 TapTap | GDScript / Python |
-| [mcqa](https://github.com/dcd887/mcqa) | Minecraft 整合包自动化 QA：18 条系统级断言，17 通过 / 0 失败 / 1 待定 | Python（零依赖） |
-| [红楼推理](https://github.com/dcd887/honglou-tuili) · [典藏司](https://github.com/dcd887/classics-archive) | 纯前端推理游戏，均已上线 | HTML / JS |
+| [dsh-record-search](https://github.com/dcd887/dsh-record-search) | 历史会话全文检索 | 侧栏面板 + record_search 工具 |
+| [dsh-brief-pack](https://github.com/dcd887/dsh-brief-pack) | 上下文压缩 | 零依赖，大文件压成 ≤8000 token 任务包 |
+| [dsh-doc-read](https://github.com/dcd887/dsh-doc-read) | 文档读取 | 50 MB / 1,442 页 PDF 可 outline / read / grep |
+| [dsh-browser-ops](https://github.com/dcd887/dsh-browser-ops) | 浏览器操作工具集 | 14 个工具：开页 / 快照 / 点击 / 截图等 |
+| [dsh-memory-router](https://github.com/dcd887/dsh-memory-router) | 工具调用边界的 Token 压缩 | 去重缓存 / 决策图 / 会话状态 / 账本 |
+
+另有（未收录）：[dsh-runtime-eval](https://github.com/dcd887/dsh-runtime-eval) 行为级断言评测；[dsh-superagent-prototype](https://github.com/dcd887/dsh-superagent-prototype) superagent Windows 兼容层，修 8 个平台 bug、附 331 KB 预构建包。
 
 ## 其他
 
-- 9 个 MCP Server（Minecraft 工具链 8 个 + 海关 1 个）
-- 39 个公开仓库
+- 39 个公开仓库 / 9 个 MCP Server（海关工具 + Minecraft 工具链）
+- [舰队协议](https://taptap.cn/app/965140)：Godot 4 太空 RTS，已上架 TapTap
+- [红楼推理](https://github.com/dcd887/honglou-tuili) · [典藏司](https://github.com/dcd887/classics-archive)：纯前端推理游戏，均已上线
 
-*数据以各仓库 README 为准；标「已上线」的均可点开验证。*
+*数字以各仓库 README 与运行记录为准；标「已上线」的均可点开验证。*
